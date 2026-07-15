@@ -56,8 +56,9 @@ func TestSetCmds(t *testing.T) {
 			Println(cmds)
 
 			Convey("then it should not contain the PSK", func() {
-				So(len(cmds), ShouldEqual, 3)
+				So(len(cmds), ShouldEqual, 4)
 				So(cmds, ShouldContain, `SET_NETWORK 0 ssid "gg"`)
+				So(cmds, ShouldContain, `SET_NETWORK 0 id_str "gg"`)
 				So(cmds, ShouldContain, `SET_NETWORK 0 key_mgmt WPA2-TKIP`)
 				So(cmds, ShouldContain, `SET_NETWORK 0 scan_ssid 1`)
 			})
@@ -70,10 +71,11 @@ func TestSetCmds(t *testing.T) {
 				cmds := setCmds(n)
 				Println(cmds)
 
-				Convey("then it should not contain the PSK", func() {
-					So(len(cmds), ShouldEqual, 4)
+				Convey("then it should contain the PSK", func() {
+					So(len(cmds), ShouldEqual, 5)
 					So(cmds, ShouldContain, `SET_NETWORK 0 psk "horsewaffle"`)
 					So(cmds, ShouldContain, `SET_NETWORK 0 ssid "gg"`)
+					So(cmds, ShouldContain, `SET_NETWORK 0 id_str "gg"`)
 					So(cmds, ShouldContain, `SET_NETWORK 0 key_mgmt WPA2-TKIP`)
 					So(cmds, ShouldContain, `SET_NETWORK 0 scan_ssid 1`)
 				})
