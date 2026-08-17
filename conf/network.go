@@ -3,7 +3,7 @@ package conf
 import (
 	"strings"
 
-	"github.com/hiifong/go-wireless"
+	"go.pkg.best/go-wireless"
 )
 
 // Network models a network in a WPA config file

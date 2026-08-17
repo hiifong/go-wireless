@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hiifong/go-wireless"
+	"go.pkg.best/go-wireless"
 )
 
 func main() {

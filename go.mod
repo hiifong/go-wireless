@@ -1,4 +1,4 @@
-module github.com/hiifong/go-wireless
+module go.pkg.best/go-wireless
 
 go 1.19
 
